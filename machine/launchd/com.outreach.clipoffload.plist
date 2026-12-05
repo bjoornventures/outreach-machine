@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.outreach.clipoffload</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/PATH/TO/node/bin/node</string>
+    <string>-e</string>
+    <string>process.exit(require("child_process").spawnSync("/usr/bin/python3",[process.env.HOME+"/Library/Application Support/outreach-cron/offload_clips.py","--gdrive"],{stdio:"inherit"}).status??1)</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key><string>/Users/you</string>
+    <key>PATH</key><string>/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <!-- Finished clips move to the ADAM BJOORN drive whenever it is plugged in: on every mount, and every 10 minutes for clips finished while it stays in. Started through node like the hub worker. -->
+  <key>StartOnMount</key><true/>
+  <key>StartInterval</key><integer>600</integer>
+  <key>StandardOutPath</key><string>/Users/you/Library/Logs/outreach/clipoffload.launchd.log</string>
+  <key>StandardErrorPath</key><string>/Users/you/Library/Logs/outreach/clipoffload.launchd.err</string>
+</dict>
+</plist>

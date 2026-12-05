@@ -1,0 +1,23 @@
+-- 0042_value_pages_grant_restore.sql — undo 0041, because the DEPLOYED site still needs it.
+--
+-- 0041 narrowed anon's SELECT on value_pages to an explicit column list, and the local
+-- value-pages/lib/registry.ts was updated to match. But the SITE running at bjoorn.netlify.app is
+-- the PREVIOUS deploy, and it queries `select=*`. PostgREST expands `*` to every column, hit the
+-- missing grant, returned 401, and `pageFor()` turns any non-ok response into notFound() — so every
+-- live prospect page started returning 404 the moment 0041 applied. Verified against the live site,
+-- which is the only reason it was caught.
+--
+-- The lesson worth keeping: a database grant is deployed the instant the migration runs, while the
+-- code that depends on it deploys whenever someone pushes. Narrowing a grant is therefore a
+-- CODE-FIRST change — ship the reader, then tighten the grant — and this file is that ordering being
+-- put back the right way round.
+--
+-- ── TO FINISH THE HARDENING ──────────────────────────────────────────────────
+-- 1. Deploy value-pages (registry.ts already requests the explicit column list, which works fine
+--    under this broader grant too — so the deploy is safe at any time).
+-- 2. Re-apply the narrowing by re-running the body of 0041 as a new migration.
+-- Until then anon can read every column of value_pages, including contact_id. The anon key is
+-- server-side on Netlify (SUPABASE_ANON_KEY, not NEXT_PUBLIC_), so this is a defence-in-depth gap,
+-- not an open door.
+
+grant select on table value_pages to anon;

@@ -1,0 +1,18 @@
+/* The Loom card: the notes to copy into Loom's speaker notes, and the tabs to open. */
+.lc { background: #08080b; color: #f2f2f5; min-height: 100vh; font-family: system-ui, -apple-system, sans-serif; padding: 16px 16px 48px; }
+.lc * { box-sizing: border-box; }
+.lc-wrap { max-width: 640px; margin: 0 auto; }
+.lc h1 { font-size: 22px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+.lc-sub { color: #9797a6; font-size: 14px; margin: 2px 0 14px; }
+.lc-copy { width: 100%; background: #8ecdf7; color: #0e1a2b; border: 0; border-radius: 10px; padding: 14px; font-size: 16px; font-weight: 800; cursor: pointer; }
+.lc-copy:disabled { opacity: 0.5; cursor: default; }
+.lc-how { color: #9797a6; font-size: 14px; margin: 8px 0 14px; }
+.lc-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+.lc-tabs a { color: #f2f2f5; background: #1d1d26; border: 1px solid #32323e; border-radius: 999px; padding: 7px 13px; font-size: 14px; font-weight: 600; text-decoration: none; }
+.lc-notes p { margin: 0 0 6px; font-size: 16px; line-height: 1.4; }
+.lc-notes .f { color: #9797a6; }
+.lc-notes .h { color: #f2f2f5; font-weight: 800; }
+.lc-notes .gap { height: 14px; }
+.lc-notes .s { color: #8ecdf7; }
+.lc-empty { color: #bfbfcc; font-size: 17px; }
+.lc-foot { color: #6e6e7c; font-size: 13px; margin-top: 22px; }

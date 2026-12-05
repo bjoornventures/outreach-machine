@@ -1,0 +1,47 @@
+{
+  "name": "outreach-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/with-secrets.mjs next dev -p 3007 -H 127.0.0.1",
+    "build": "next build",
+    "build:local": "node scripts/with-secrets.mjs next build",
+    "start": "next start -p ${PORT:-3007}",
+    "start:worker": "node scripts/with-secrets.mjs next start -p 3007 -H 127.0.0.1",
+    "lint": "eslint",
+    "migrate": "node scripts/migrate.mjs",
+    "verify:sequence": "npx tsx scripts/verify-sequence.mts",
+    "verify:interlocks": "npx tsx scripts/verify-interlocks.mts",
+    "verify:inbox": "npx tsx scripts/verify-inbox.mts",
+    "backfill": "npx tsx scripts/backfill.mts",
+    "accept": "npx tsx scripts/accept.mts",
+    "verify:qualify": "npx tsx scripts/verify-qualify.mts",
+    "verify:env": "npx tsx scripts/verify-env.mts",
+    "verify:discovery": "npx tsx scripts/verify-discovery-sheet.mts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.103.0",
+    "googleapis": "^173.0.0",
+    "imapflow": "^1.4.7",
+    "lucide-react": "^1.8.0",
+    "mailparser": "^3.9.14",
+    "next": "16.2.3",
+    "nodemailer": "^9.0.3",
+    "puppeteer": "^24.43.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/mailparser": "^3.4.6",
+    "@types/node": "^20",
+    "@types/nodemailer": "^8.0.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.3",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

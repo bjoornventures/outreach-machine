@@ -1,0 +1,32 @@
+/node_modules
+/.next
+/out
+/build
+next-env.d.ts
+.env*
+!.env.example
+!.env.local.example
+*.tsbuildinfo
+.DS_Store
+
+# Batch banner run logs — machine-local progress, never part of the repo.
+.cache/banner-run.log
+.cache/banner-requeue.txt
+.cache/sweep.sh
+
+# nested sites/assets (own projects)
+/_sites
+/_assets
+
+# Dream 100 runs — personal data, never committed
+/_data
+
+# Machine-local outputs and personal data (untracked 2026-10-24, see plan)
+/scratchpad
+/.tmp-audit
+/public/banners
+.vercel
+scripts/dream100/.source.lock
+
+# the brand fonts live in the repo (the root ignores *.woff2): a Vercel build must never fetch Google Fonts again (4 Nov 2026)
+!app/fonts/*.woff2

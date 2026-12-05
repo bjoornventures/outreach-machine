@@ -1,0 +1,343 @@
+[
+  {
+    "id": "first.message",
+    "section": "First message",
+    "label": "First message · day 0 · Instagram, Facebook, LinkedIn, email",
+    "sv": "Hej {name}, jag har gjort en video åt dig\nPosta den gärna!\n{link}\n\nJag har också gjort en genomgång av var du tappar köpare och hur du kan fixa det\nVill du att jag skickar över den?",
+    "en": "Hey {name}, I just made a video for you\nFeel free to post it!\n{link}\n\nI also made you a breakdown of where you're leaking buyers and how to fix it\nWant me to send it over?",
+    "source": "db:process_steps:message.templates.{sv,en}",
+    "note": "Same words on every platform; only the end of the link changes. By email it also gets the subject line, the opt-out line and the signature below.",
+    "code_default": "lib/outreach-templates.ts:FIRST_TEMPLATE (fallback only, not used while the DB row has words)"
+  },
+  {
+    "id": "first.subject",
+    "section": "First message",
+    "label": "First email · subject line",
+    "sv": "Din nästa video är klar att posta",
+    "en": "Your next video is ready to post",
+    "source": "db:process_steps:message.templates.{subject_sv,subject_en}",
+    "code_default": "lib/outreach-templates.ts:SUBJECT (fallback only)"
+  },
+  {
+    "id": "first.no_video",
+    "section": "First message",
+    "label": "First message when no video could be made · day 0 · Instagram, Facebook, LinkedIn, email",
+    "sv": "Hej {name}, jag har gjort en genomgång av var ditt innehåll tappar köpare och hur du tar nästa steg\n\nVill du att jag skickar över den?",
+    "en": "Hey {name}, I made you a breakdown of where your content is leaking buyers and what to do next to scale\n\nWant me to send it over?",
+    "source": "lib/outreach-templates.ts:FIRST_NO_CLIP (line 45)",
+    "note": "Only after you choose to send without a video. The email still gets the subject line above.",
+    "raw_note": "In the source the last line is {cta}, filled from CTA.cta (lib/outreach-templates.ts line 81): \"Vill du att jag skickar över den?\" / \"Want me to send it over?\". CTA.cta is shared with any template that uses {cta}."
+  },
+  {
+    "id": "email.opt_out",
+    "section": "First message",
+    "label": "Opt-out line · last line of every email, except the breakdown email",
+    "sv": "Vill du aldrig se mina mejl igen räcker det att du säger nej.",
+    "en": "If you never want to see my emails again, just say no.",
+    "source": "lib/outreach-templates.ts:OPT_OUT (line 149)"
+  },
+  {
+    "id": "email.signature",
+    "section": "First message",
+    "label": "Signature · under every email",
+    "sv": "--\nAdam Bjöörn founder | Bjoorn Ventures\n\nEmail: you@yourbrand.example\nWebsite: yourbrand.example",
+    "en": "--\nAdam Bjöörn founder | Bjoorn Ventures\n\nEmail: you@yourbrand.example\nWebsite: yourbrand.example",
+    "source": "lib/outreach-templates.ts:EMAIL_SIGNATURE (line 199); the \"--\" line comes from signed() (line 202)",
+    "raw_note": "Same in both languages. Emails sent from your Gmail by hand get your Gmail signature instead."
+  },
+  {
+    "id": "skool.join_fallback",
+    "section": "First message",
+    "label": "Joining their free Skool community · answer to the owner's join questions",
+    "sv": null,
+    "en": "I run a small brand-marketing business and want to learn from how this community does it.",
+    "source": "scripts/sender/operator.mts:skoolAnswers (the catch fallback)",
+    "note": "Written per question by the machine; this line goes in only when that fails. English only, Swedish communities too."
+  },
+  {
+    "id": "intro.new_platform",
+    "section": "When we start on a new platform",
+    "label": "First time on a platform you never wrote to them on",
+    "sv": "Hej {name}! Adam här, jag som gjorde videon åt dig.\nDu bad om genomgången av var du tappar köpare och hur du kan fixa det. Jag skickade den {where} och skickar länken här också:\n{url}",
+    "en": "Hey {name}! Adam here, the one who made the video for you.\nYou asked for the breakdown of where you're losing buyers and how to fix it. I sent it {where} and I'm sending the link here too:\n{url}",
+    "source": "lib/outreach-templates.ts:NEW_PLATFORM (line 137); db:process_steps:reply.templates.{sv,en} overrides it when set (empty today)",
+    "note": "{where}: på mejlen, på Instagram, på LinkedIn, på Facebook, på WhatsApp, på X, or tidigare when we can't tell. English: by email, on Instagram, on LinkedIn, on Facebook, on WhatsApp, on X, or earlier.",
+    "fills": {
+      "where": {
+        "sv": {
+          "email": "på mejlen",
+          "instagram": "på Instagram",
+          "linkedin": "på LinkedIn",
+          "facebook": "på Facebook",
+          "whatsapp": "på WhatsApp",
+          "x": "på X",
+          "unknown": "tidigare"
+        },
+        "en": {
+          "email": "by email",
+          "instagram": "on Instagram",
+          "linkedin": "on LinkedIn",
+          "facebook": "on Facebook",
+          "whatsapp": "on WhatsApp",
+          "x": "on X",
+          "unknown": "earlier"
+        }
+      },
+      "source": "lib/press-flow.ts:WHERE (line 134)"
+    }
+  },
+  {
+    "id": "intro.link_again_known",
+    "section": "When we start on a new platform",
+    "label": "The link again, on a platform where the breakdown never went · we know where it went",
+    "sv": "Hej {name}! Genomgången ligger {where}, och här är den också: {url}",
+    "en": "Hey {name}! The breakdown is {where}, and here it is too: {url}",
+    "source": "lib/press-flow.ts:LINK_AGAIN.known (line 195)",
+    "note": "{where}: i din mejl, i dina meddelanden på Instagram, i dina meddelanden på LinkedIn, i Messenger, på WhatsApp, i dina meddelanden på X. English: in your email, in your Instagram messages, in your LinkedIn messages, in Messenger, on WhatsApp, in your X messages. On the booking follow-up the booking words come after it in the same message.",
+    "fills": {
+      "where": {
+        "sv": {
+          "email": "i din mejl",
+          "instagram": "i dina meddelanden på Instagram",
+          "linkedin": "i dina meddelanden på LinkedIn",
+          "facebook": "i Messenger",
+          "whatsapp": "på WhatsApp",
+          "x": "i dina meddelanden på X"
+        },
+        "en": {
+          "email": "in your email",
+          "instagram": "in your Instagram messages",
+          "linkedin": "in your LinkedIn messages",
+          "facebook": "in Messenger",
+          "whatsapp": "on WhatsApp",
+          "x": "in your X messages"
+        }
+      },
+      "source": "lib/press-flow.ts:WHERE_IN (line 189)"
+    }
+  },
+  {
+    "id": "intro.link_again_unknown",
+    "section": "When we start on a new platform",
+    "label": "The link again · we don't know where it went",
+    "sv": "Hej {name}! Jag skickar genomgången hit också: {url}",
+    "en": "Hey {name}! Sending the breakdown here too: {url}",
+    "source": "lib/press-flow.ts:LINK_AGAIN.elsewhere (line 195)"
+  },
+  {
+    "id": "fu.before.1",
+    "section": "Follow-ups before the yes",
+    "label": "FU1 · day 2 · Instagram, Facebook, LinkedIn, email",
+    "sv": "Har du hunnit se videon?",
+    "en": "Have you had a chance to watch the video?",
+    "source": "db:process_steps:followups.sequence[0].{sv,en}"
+  },
+  {
+    "id": "fu.before.2",
+    "section": "Follow-ups before the yes",
+    "label": "FU2 · day 5 · Instagram, Facebook, LinkedIn, email",
+    "sv": "Vill du ha videon som fil istället? Då kan du lägga upp den direkt.",
+    "en": "Want the video as a file instead? Then you can post it straight away.",
+    "source": "db:process_steps:followups.sequence[1].{sv,en}"
+  },
+  {
+    "id": "fu.before.3",
+    "section": "Follow-ups before the yes",
+    "label": "FU3 · day 9 · Instagram, Facebook, LinkedIn, email",
+    "sv": "Är det någon annan som sköter ditt innehåll som jag ska skicka den till?",
+    "en": "Is someone else handling your content I should send it to?",
+    "source": "db:process_steps:followups.sequence[2].{sv,en}"
+  },
+  {
+    "id": "fu.before.4",
+    "section": "Follow-ups before the yes",
+    "label": "FU4 · day 14 · the close · Instagram, Facebook, LinkedIn, email",
+    "sv": "Sista meddelandet från mig.\n\nDet är en genomgång av var ditt innehåll tappar köpare och vad du kan göra för att fler ska hitta dig och höra av sig. Du kommer inte bli besviken.\n\nSäg till så skickar jag över den.\n\nOch så avslutar jag med Henry Fords ord:\n\"Check every offer because it could be the offer of your life.\"",
+    "en": "Last message from me.\n\nIt's a breakdown of where your content is leaking buyers and what you can do so more people find you and get in touch. You won't be disappointed.\n\nSay the word and I'll send it over.\n\nAnd I'll close with Henry Ford's words:\n\"Check every offer because it could be the offer of your life.\"",
+    "source": "db:process_steps:followups.sequence[3].{sv,en}"
+  },
+  {
+    "id": "answer.thanks",
+    "section": "Answers to replies",
+    "label": "Thanks for the video",
+    "sv": "Varsågod {first}, hoppas du får nytta av den!\n\nVill du att jag skickar över genomgången av var du tappar köpare också?",
+    "en": "You're welcome {first}, hope you get use out of it!\n\nWant me to send over the breakdown of where you're leaking buyers too?",
+    "source": "lib/answer-templates.ts:ANSWERS.thanks (line 24)",
+    "when": "They thank you for the video (\"Tack!\", \"Thanks man\")",
+    "lane": "machine",
+    "adapt": false
+  },
+  {
+    "id": "answer.praise",
+    "section": "Answers to replies",
+    "label": "Praise for the video",
+    "sv": "Tack {first}, kul att du gillade den!\n\nVill du att jag skickar över genomgången av var du tappar köpare också?",
+    "en": "Thanks {first}, glad you liked it!\n\nWant me to send over the breakdown of where you're leaking buyers too?",
+    "source": "lib/answer-templates.ts:ANSWERS.praise (line 30)",
+    "when": "They praise the video (\"Grym video\", \"Love it\")",
+    "lane": "machine",
+    "adapt": false
+  },
+  {
+    "id": "answer.file",
+    "section": "Answers to replies",
+    "label": "The video as a file · goes with the video file",
+    "sv": "Här är den! Den är din, posta den gärna.\n\nJag har också gjort en genomgång av var du tappar köpare och hur du kan fixa det. Vill du att jag skickar över den?",
+    "en": "Here it is! It's yours, feel free to post it.\n\nI also made you a breakdown of where you're leaking buyers and how to fix it. Want me to send it over?",
+    "source": "lib/answer-templates.ts:ANSWERS.file (line 36)",
+    "when": "They want the video as a file, or sent in the chat",
+    "lane": "machine",
+    "adapt": false
+  },
+  {
+    "id": "answer.yes",
+    "section": "Answers to replies",
+    "label": "Yes to the breakdown",
+    "sv": null,
+    "en": null,
+    "source": "lib/answer-templates.ts:ANSWERS.yes (line 42)",
+    "when": "They say yes to the breakdown. Nothing goes in between: this is sent the moment Adam's Loom is on their page",
+    "same_as": "breakdown.message",
+    "note": "Identical to the breakdown message; shown once in the doc. An edit there goes to both places."
+  },
+  {
+    "id": "answer.what_he_does",
+    "section": "Answers to replies",
+    "label": "What do you do?",
+    "sv": "Kortfattat så är det reach, trust & sales för att se till att ditt content faktiskt genererar leads & kunder. Allt utom att vara framför kameran.\n\nMen det vi gör är inte exakt samma för alla vi jobbar med, och därför vill jag ha ett samtal för att se vad du verkligen behöver och skapa något anpassat utefter det. Boka 20 minuter här, så hörs vi: {book}",
+    "en": "In short, it's reach, trust & sales, so your content actually brings in leads & clients. Everything except being in front of the camera.\n\nBut what we do isn't exactly the same for everyone we work with, so I'd like a call to see what you actually need and build something around that. Book 20 minutes here and we'll talk: {book}",
+    "source": "lib/answer-templates.ts:ANSWERS.what_he_does (line 48)",
+    "when": "They ask what you do or what this is",
+    "note": "The machine may adapt these words to what they wrote.",
+    "lane": "machine",
+    "adapt": true
+  },
+  {
+    "id": "answer.book",
+    "section": "Answers to replies",
+    "label": "They want a call",
+    "sv": "Grymt! Boka 20 minuter här, så hörs vi: {book}",
+    "en": "Great! Book 20 minutes here and we'll talk: {book}",
+    "source": "lib/answer-templates.ts:ANSWERS.book (line 55)",
+    "when": "They want to talk, book a call, or ask for a time",
+    "lane": "machine",
+    "adapt": false
+  },
+  {
+    "id": "answer.sorted",
+    "section": "Answers to replies",
+    "label": "We're sorted · once per person",
+    "sv": "Vill du ha bra resultat, eller grymma? {binary}\n\nSamma sak med ditt Instagram. Vill du att jag skickar över genomgången?",
+    "en": "Good is the enemy of great though. {binary}\n\nSame with your Instagram. Want me to send the breakdown over?",
+    "source": "lib/answer-templates.ts:ANSWERS.sorted (line 61)",
+    "when": "They say they're sorted or don't need it (\"all sorted on the marketing side\"). Used once per person",
+    "note": "The machine may adapt these words to what they wrote.",
+    "lane": "machine",
+    "adapt": true
+  },
+  {
+    "id": "answer.close",
+    "section": "Answers to replies",
+    "label": "A clear no",
+    "sv": "Okej, uppfattat! Lycka till med allt!",
+    "en": "Okay got it, good luck with everything!",
+    "source": "lib/answer-templates.ts:ANSWERS.close (line 68)",
+    "when": "A second no after the lever, or an explicit no (\"nej tack\", \"not interested\")",
+    "lane": "machine",
+    "adapt": false
+  },
+  {
+    "id": "answer.gatekeeper",
+    "section": "Answers to replies",
+    "label": "An assistant or team answers",
+    "sv": "Tack {gk}! Inget att köpa här, det är en video jag gjort åt {first}. Skicka den gärna vidare så får han avgöra. Den ligger i hans mejl också.",
+    "en": "Thanks {gk}! Nothing to buy here, it's a video I made for {first}. Feel free to pass it on and let him decide. It's in his email too.",
+    "source": "lib/answer-templates.ts:ANSWERS.gatekeeper (line 74)",
+    "when": "An assistant or team answers for them (\"Joe isn't taking on…\")",
+    "note": "The machine may adapt these words to what they wrote.",
+    "lane": "machine",
+    "adapt": true
+  },
+  {
+    "id": "breakdown.message",
+    "section": "The breakdown",
+    "label": "The breakdown · the moment your Loom is on their page · the platform they said yes on",
+    "sv": "Underbart, här är genomgången: {url}",
+    "en": "Perfect, here's the breakdown: {url}",
+    "source": "lib/outreach-templates.ts:PAGE_READY (line 119) + lib/answer-templates.ts:ANSWERS.yes (line 42)",
+    "note": "Also the answer to a yes. By email in the same thread (Re: the first subject), no opt-out line."
+  },
+  {
+    "id": "fu.after.1",
+    "section": "Follow-ups after the breakdown",
+    "label": "FU1 · day 2 · the booking one",
+    "sv": "Boka 20 minuter längst ner på sidan, så hörs vi den här veckan. {bring} {url}",
+    "en": "Book 20 minutes at the bottom of the page and we'll talk this week. {bring} {url}",
+    "source": "db:process_steps:reply.sequence[0].{sv,en}",
+    "note": "{bring}: one sentence about them, what you'll bring to the call, written per person from your Loom. Example: Jag tar med mig vilka tre YouTube-videos alla dina andra videos ska skicka folk till, och varför."
+  },
+  {
+    "id": "fu.after.2",
+    "section": "Follow-ups after the breakdown",
+    "label": "FU2 · day 3",
+    "sv": "{name}, allt under videon på sidan är ditt. Använd det även om du aldrig vill prata med mig igen",
+    "en": "{name}, everything under the video on the page is yours. Use it even if you never wanna talk to me again",
+    "source": "db:process_steps:reply.sequence[1].{sv,en}"
+  },
+  {
+    "id": "fu.after.3",
+    "section": "Follow-ups after the breakdown",
+    "label": "FU3 · day 6",
+    "sv": "{name}, 20 minuter. Jag vill förstå din verksamhet först, så att det jag gör är något du faktiskt behöver och inte en gissning. Välj en tid längst ner: {url}",
+    "en": "{name}, 20 minutes. I want to understand your business first, so what I build is something you actually need and not a guess. Pick a time at the bottom: {url}",
+    "source": "db:process_steps:reply.sequence[2].{sv,en}"
+  },
+  {
+    "id": "fu.after.4",
+    "section": "Follow-ups after the breakdown",
+    "label": "FU4 · day 10",
+    "sv": "{name}, boka en tid eller säg åt mig att sluta. Båda funkar. Tystnad gör det inte. {url}",
+    "en": "{name}, book a time or tell me to stop. Both work. Silence doesn't. {url}",
+    "source": "db:process_steps:reply.sequence[3].{sv,en}"
+  },
+  {
+    "id": "fu.after.weekly",
+    "section": "Follow-ups after the breakdown",
+    "label": "Weekly check-in · every 7 days after FU4",
+    "sv": "Hej {name}, hur går det? Har dina sociala medier växt något?",
+    "en": "Hey {name}, how's it going? Have you been growing?",
+    "source": "db:process_steps:reply.sequence[4].{sv,en} (what: weekly)"
+  },
+  {
+    "id": "reminder.day",
+    "section": "Call reminders",
+    "label": "24 hours before the call",
+    "sv": "Hej {first}!\n\nSer fram emot vårt samtal imorgon kl {time}.\n\nSitt gärna vid datorn i lugn och ro, så får vi ut så mycket som möjligt av de 20 minuterna.\n\nHär är länken: {meet}",
+    "en": "Hey {first}!\n\nLooking forward to our call tomorrow at {time}.\n\nIf you can, be at your computer somewhere quiet, so we get the most out of the 20 minutes.\n\nHere's the link: {meet}",
+    "source": "lib/answer-templates.ts:CALL_REMINDERS.day (line 94)",
+    "subject_sv": "Vårt samtal imorgon kl {time}",
+    "subject_en": "Our call tomorrow at {time}",
+    "raw_note": "In the doc the first line under SV/EN is the email subject (after \"Ämne:\" / \"Subject:\"), the rest is the body."
+  },
+  {
+    "id": "reminder.hour",
+    "section": "Call reminders",
+    "label": "1 hour before the call",
+    "sv": "Hej {first}!\n\nVi hörs om en timme, kl {time}. Här är länken: {meet}",
+    "en": "Hey {first}!\n\nTalk in an hour, at {time}. Here's the link: {meet}",
+    "source": "lib/answer-templates.ts:CALL_REMINDERS.hour (line 100)",
+    "subject_sv": "Vi hörs om en timme",
+    "subject_en": "Talk in an hour",
+    "raw_note": "In the doc the first line under SV/EN is the email subject (after \"Ämne:\" / \"Subject:\"), the rest is the body."
+  },
+  {
+    "id": "answer.later",
+    "section": "Later: drafted for you, never sent by the machine",
+    "label": "Interested, but later · drafted for you",
+    "sv": "Kul att höra, {first}!\n\nOch definitivt, jag kommer höra av mig {when}!\n\nFram till dess, om du har några frågor om sociala medier, marknadsföring, vad som helst, snälla bara fråga. Jag är här för att hjälpa till 🙏🏼",
+    "en": "Great to hear, {first}!\n\nAnd definitely, I'll be in touch {when}!\n\nUntil then, if you have any questions about social media, marketing, anything at all, just ask. I'm here to help 🙏🏼",
+    "source": "lib/answer-templates.ts:ANSWERS.later (line 81)",
+    "when": "Interested, but later (\"after the 10th of December\", \"in the new year\"). Adam's relationship: drafted for him, never sent by the machine",
+    "lane": "adam"
+  }
+]

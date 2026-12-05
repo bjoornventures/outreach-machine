@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.outreach.emailcron.catchup</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/you/Library/Application Support/outreach-cron/email-catchup.sh</string>
+  </array>
+  <key>StartInterval</key>
+  <integer>900</integer>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>HOME</key>
+    <string>/Users/you</string>
+  </dict>
+  <key>WorkingDirectory</key>
+  <string>/Users/you/Library/Application Support/outreach-cron</string>
+  <key>StandardOutPath</key>
+  <string>/Users/you/Library/Logs/outreach/email-catchup.launchd.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/you/Library/Logs/outreach/email-catchup.launchd.err</string>
+  <!-- RunAtLoad is safe here and wanted: the guard in email-catchup.sh is what decides, and a
+       login after a day off is exactly the moment the batch should go. -->
+  <key>RunAtLoad</key>
+  <true/>
+</dict>
+</plist>

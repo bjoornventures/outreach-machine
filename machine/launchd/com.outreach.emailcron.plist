@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.outreach.emailcron</string>
+
+  <!-- Every path below is OUTSIDE ~/Documents. See the header of email-cron.sh. -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/you/Library/Application Support/outreach-cron/email-cron.sh</string>
+  </array>
+
+  <!-- Machine is Asia/Makassar (UTC+8); prospects are Swedish (CEST, UTC+2).
+       Bali 13:00 = Stockholm 07:00, so every hour below lands inside Swedish business hours.
+       Going earlier than 13:00 Bali is not free: it would deliver before 07:00 Swedish time.
+       That is the floor, not a preference.
+
+       EVERYTHING DONE BEFORE 16:00 BALI. Adam asked for the day to be finished by his afternoon,
+       so the batch and all of its catch-ups are packed into 13:05-15:45 rather than trailing to
+       the evening.
+
+       Four ticks, not one, because a tick ships only what is DUE when it runs — and the 13:00
+       batch was skipped outright on 2026-08-24 when the dashboard hung. Each later tick is a full
+       catch-up: it re-syncs replies, writes copy that is still missing, and sends everything due
+       including follow-ups. Volume safety is the per-mailbox cap (30), the daily first-touch
+       budget (25) and the 45s gap between sends, not the hour.
+
+       ⚠ These four values are the LIVE schedule. This file used to say 13/17/21 while the
+       installed plist said 13:05/14/15/15:45 — so re-running the installer would silently have
+       rolled the schedule back. Edit here, then re-run; never hand-edit the plist. -->
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>13</integer><key>Minute</key><integer>5</integer></dict>
+    <dict><key>Hour</key><integer>14</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>15</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>15</integer><key>Minute</key><integer>45</integer></dict>
+  </array>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>HOME</key>
+    <string>/Users/you</string>
+  </dict>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/you/Library/Application Support/outreach-cron</string>
+
+  <key>StandardOutPath</key>
+  <string>/Users/you/Library/Logs/outreach/email-cron.launchd.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/you/Library/Logs/outreach/email-cron.launchd.err</string>
+
+  <!-- Not RunAtLoad: installing this should not fire an unscheduled send. -->
+</dict>
+</plist>

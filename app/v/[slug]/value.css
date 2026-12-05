@@ -1,0 +1,169 @@
+/* The value page in BJOORN VENTURES branding, the same system as the hub and the onboarding
+   questionnaire (27 Oct 2026: "this is from Bjoorn Ventures, not my personal brand"): dark ladder,
+   Plus Jakarta Sans (loaded by the root layout), the one light-blue accent, the BV mark.
+   Structure after Dominik's page: who looked at your profile → the Loom → book → the value. */
+
+body:has(.vp) { background: #08080B; }
+
+.vp {
+  --bg: #08080B; --panel: #17171E; --panel-2: #141419; --line: #32323E; --line-2: #3E3E4C;
+  --text: #F2F2F5; --muted: #BFBFCC; --dim: #9797A6; --faint: #6E6E7C;
+  --blue: #8ecdf7; --ember: #3f9fe3; --ink-on-blue: #0e1a2b;
+  background: var(--bg); color: var(--text);
+  font-family: var(--f-archivo), system-ui, -apple-system, sans-serif;
+  font-size: 17px; line-height: 1.6; min-height: 100vh; -webkit-font-smoothing: antialiased;
+}
+.vp * { box-sizing: border-box; }
+.vp a { color: inherit; }
+.vp-wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 16px; }
+
+/* who */
+.vp-who { text-align: center; padding: 44px 0 0; }
+.vp-avatar { width: 76px; height: 76px; border-radius: 16px; object-fit: cover; display: block; margin: 0 auto; border: 1px solid var(--line); }
+.vp-name { font-weight: 800; font-size: 20px; margin: 14px 0 0; letter-spacing: -0.01em; }
+.vp-looked { color: var(--dim); font-size: 16px; margin: 4px 0 0; }
+.vp-for { font-family: var(--f-mono), ui-monospace, monospace; font-size: 11px; color: var(--faint); margin: 10px 0 0; letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* the logo from the brand kit, as on yourbrand.example */
+.vp-lockup { text-align: center; }
+.vp-logo { display: inline-flex; align-items: center; gap: 12px; }
+.vp-logo svg { width: 26px; height: 26px; flex: none; }
+.vp-logo span { font-size: 20px; font-weight: 400; letter-spacing: .01em; white-space: nowrap; line-height: 1; }
+.vp-logo sup { font-size: .5em; vertical-align: super; line-height: 0; }
+.vp-sig { font-family: var(--f-mono), ui-monospace, monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 12px 0 0; }
+.vp-rule { border: 0; border-top: 1px solid var(--line); margin: 32px 0 0; }
+
+/* headline + loom */
+.vp-h1 { font-weight: 800; text-transform: uppercase; text-wrap: balance; letter-spacing: -0.03em; line-height: 1.04; font-size: clamp(26px, 4.8vw, 38px); margin: 32px 0 18px; text-align: center; }
+.vp-h1 .g { color: var(--blue); }
+.vp-loom { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.vp-loom iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vp-loom.empty { display: flex; align-items: center; justify-content: center; border-style: dashed; color: var(--faint); font-size: 14px; text-align: center; padding: 20px; }
+
+/* book */
+.vp-cta { text-align: center; padding: 30px 0 0; }
+.vp-cta p { color: var(--muted); margin: 0 auto; max-width: 520px; font-size: 17px; }
+/* the landing page's button: pill, dark chip with the arrow, soft blue glow */
+.vp .vp-btn { display: inline-flex; align-items: center; gap: 14px; height: 56px; padding: 0 9px 0 28px; margin-top: 22px; background: var(--blue); color: #08080B; font-weight: 800; font-size: 17px; letter-spacing: -.01em; text-decoration: none; border-radius: 999px; box-shadow: 0 10px 30px -8px rgba(142,205,247,.6), inset 0 1px 0 rgba(255,255,255,.5); transition: transform .15s ease, box-shadow .2s ease, background .2s ease; }
+.vp-btn .arrow { width: 38px; height: 38px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #08080B; color: var(--text); transition: transform .2s ease; }
+.vp-btn svg { width: 16px; height: 16px; }
+/* no arrow on the right: the words sit in the middle */
+.vp .vp-btn.solo { padding: 0 28px; justify-content: center; text-align: center; }
+/* the download: small, right under "It's yours" */
+.vp .vp-btn.dl { height: 38px; padding: 0 18px; margin-top: 8px; font-size: 13px; justify-content: center; }
+/* the one thing to press */
+.vp .vp-btn.big { display: flex; width: 100%; height: 76px; padding: 0 18px; margin: 18px 0 0; font-size: clamp(18px, 4.6vw, 22px); justify-content: center; text-align: center; border: 0; cursor: pointer; font-family: inherit; }
+.vp .vp-btn.big:disabled { opacity: .6; cursor: default; }
+.vp .vp-results { font-size: clamp(38px, 8vw, 52px); margin-bottom: 14px; color: var(--blue); }
+.vp .vp-btn:hover { background: #a6d8f9; transform: translateY(-1px); box-shadow: 0 14px 38px -8px rgba(142,205,247,.8), inset 0 1px 0 rgba(255,255,255,.5); }
+.vp-btn:hover .arrow { transform: translateX(2px); }
+.vp .vp-btn:active { transform: translateY(0); }
+
+/* sections */
+.vp-sec { padding: 64px 0 0; }
+.vp-label { font-family: var(--f-mono), ui-monospace, monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin: 0 0 10px; }
+.vp-h2 { font-weight: 800; text-transform: uppercase; text-wrap: balance; letter-spacing: -0.03em; line-height: 1.04; font-size: clamp(22px, 3.6vw, 28px); margin: 0 0 18px; }
+.vp-h2 .g { color: var(--blue); }
+.vp-sub { color: var(--muted); margin: -6px 0 18px; }
+.vp-clip { margin: 0 auto; width: min(360px, 100%); }
+.vp-clip video, .vp-clip iframe { display: block; width: 100%; aspect-ratio: 9 / 16; background: #000; border: 1px solid var(--line); border-radius: 14px; }
+.vp-wide { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.vp-wide iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vp-dl { display: inline-block; margin-top: 12px; font-size: 13px; color: var(--dim); text-decoration: none; border-bottom: 1px solid var(--line-2); }
+
+/* ready to take over */
+.vp-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+.vp-item { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-top: 10px; }
+.vp-item .k { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); margin: 0 0 4px; }
+.vp-item .v { white-space: pre-wrap; font-size: 16px; color: var(--text); word-break: break-word; }
+.vp-copy { border: 1px solid var(--line-2); background: transparent; color: var(--text); font: inherit; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 10px; cursor: pointer; }
+.vp-copy:hover { border-color: var(--blue); color: var(--blue); }
+
+/* what I found */
+.vp-found { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.vp-found li { display: grid; grid-template-columns: 36px 1fr; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.vp-found .n { width: 36px; height: 36px; border-radius: 10px; background: var(--blue); color: var(--ink-on-blue); font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.vp-found h3 { margin: 4px 0 10px; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; }
+.vp-found p { margin: 0 0 10px; color: var(--muted); font-size: 16px; }
+.vp-found p:last-child { margin-bottom: 0; }
+.vp-found .k { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); margin: 0 0 3px; }
+.vp-found .k.fix { color: var(--blue); }
+
+/* the calendar */
+/* the booking window, like the landing page's: wider than the page, and the calendar grows with what is in it */
+.vp-book { position: relative; left: 50%; transform: translateX(-50%); width: min(1160px, calc(100vw - 32px)); }
+.vp-book-panel { border-radius: 26px; border: 1px solid rgba(142,205,247,.14); background: radial-gradient(700px 360px at 12% 0%, rgba(63,159,227,.22), rgba(63,159,227,0)), var(--panel); padding: 32px 16px 16px; }
+.vp-book-label { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); margin: 0; padding: 0 8px; }
+.vp-book-title { font-weight: 800; font-size: clamp(30px, 4.6vw, 50px); line-height: 1.05; letter-spacing: -.02em; margin: 14px 0 22px; padding: 0 8px; }
+.vp-cal { width: 100%; min-height: 420px; }
+.vp-book.near { padding-top: 28px; }
+@media (min-width: 720px) { .vp-book-panel { padding: 44px 32px 32px; } }
+
+.vp-foot { padding: 48px 0 40px; margin-top: 64px; border-top: 1px solid var(--line); text-align: center; color: var(--dim); }
+.vp-foot nav { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin-top: 18px; font-size: 14px; }
+.vp-foot nav a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
+/* what the Loom is, the steps to take, the reels */
+.vp-lead { color: var(--muted); font-size: 18px; line-height: 1.45; margin: -6px auto 22px; max-width: 560px; text-align: center; }
+.vp-steps { margin: 4px 0 0; padding-left: 20px; color: var(--text); font-size: 16px; }
+.vp-steps li { margin-bottom: 6px; }
+.vp-reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.vp-reels .vp-clip { width: 100%; max-width: none; }
+.vp-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 640px; margin: 0 auto; }
+.vp-pair .vp-clip { width: 100%; margin: 0; }
+.vp-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 18px; }
+.vp-trio figure { margin: 0; min-width: 0; }
+.vp-trio .vp-clip { width: 100%; margin: 0; }
+.vp-trio figcaption { text-align: center; color: var(--dim); font-size: 13px; line-height: 1.3; margin-top: 8px; }
+@media (max-width: 620px) { .vp-trio { grid-template-columns: 1fr 1fr; } .vp-trio figure:first-child { grid-column: 1 / -1; } .vp-trio figure:first-child .vp-clip { width: min(300px, 100%); margin: 0 auto; } }
+.vp-shot { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; object-position: top; background: #000; border-radius: 14px; border: 1px solid var(--line); }
+@media (max-width: 620px) { .vp-reels { grid-template-columns: 1fr; } .vp-reels .vp-clip { max-width: 300px; margin-left: auto; margin-right: auto; } }
+
+/* the proof and how it works */
+.vp-by { text-align: center; color: var(--dim); font-size: 14px; margin: 10px 0 18px; }
+.vp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.vp-stats.one { grid-template-columns: 1fr; margin-top: 10px; }
+.vp-stats div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 12px; }
+.vp-stats b { display: block; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: var(--blue); line-height: 1.1; }
+.vp-stats span { display: block; font-size: 13px; color: var(--muted); line-height: 1.3; margin-top: 4px; }
+/* Views or clients (10 Nov 2026): the line under the numbers and its source */
+.vp-why-note { margin: 16px 0 0; }
+.vp-why-src { margin: 8px 0 0; color: var(--dim); font-size: 13px; line-height: 1.4; }
+/* Views or clients on the video page (13 Nov 2026): the reel and the car video with Clientb side by side at every width, the numbers under both */
+.vp-voc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 640px; margin: 0 auto 18px; }
+.vp-voc figure { margin: 0; min-width: 0; }
+.vp-voc .vp-clip { width: 100%; margin: 0; }
+.vp-voc figcaption { text-align: center; color: var(--dim); font-size: 13px; line-height: 1.3; margin-top: 8px; }
+@media (max-width: 420px) { .vp-voc { gap: 10px; } .vp-voc figcaption { font-size: 12px; } .vp-stats { gap: 8px; } .vp-stats div { padding: 12px 10px; } .vp-stats b { font-size: 22px; } .vp-stats span { font-size: 12px; } }
+.vp-how { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.vp-how li { display: grid; grid-template-columns: 36px 1fr; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.vp-how .n { width: 36px; height: 36px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line-2); color: var(--blue); font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.vp-how h3 { margin: 2px 0 4px; font-size: 17px; font-weight: 800; }
+.vp-how p { margin: 0; color: var(--muted); font-size: 15px; }
+.vp-more { color: var(--dim) !important; font-size: 13px; margin-left: 10px; }
+@media (max-width: 520px) { .vp-who { padding-top: 32px; } .vp-sec { padding-top: 48px; } .vp-item { grid-template-columns: 1fr; } .vp-found li { grid-template-columns: 1fr; padding: 18px; } }
+
+/* What to do today, account by account (4 Nov 2026): the account on top, opens in a new tab, then the steps with what to paste. */
+.vp-accts { display: grid; gap: 12px; }
+.vp-acct { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.vp .vp-acct-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 16px 44px 14px 18px; position: relative; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.vp-acct-head svg { position: absolute; top: 18px; right: 16px; width: 16px; height: 16px; color: var(--dim); transition: color .15s ease; }
+.vp-acct-head:hover svg { color: var(--blue); }
+.vp-acct-p { font-weight: 800; font-size: 18px; letter-spacing: -.01em; }
+.vp-acct-n { color: var(--dim); font-size: 14px; }
+.vp-acts { list-style: none; margin: 0; padding: 6px 18px 16px; }
+.vp-acts li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding-top: 12px; }
+.vp-acts .n { width: 26px; height: 26px; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--line-2); color: var(--blue); font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+.vp-acts p { margin: 1px 0 0; color: var(--text); font-size: 16px; line-height: 1.45; }
+.vp-paste { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 10px; }
+.vp-paste .v { white-space: pre-wrap; font-size: 15px; color: var(--text); word-break: break-word; }
+@media (max-width: 520px) {
+  .vp-paste { grid-template-columns: 1fr; }
+  .vp-paste .vp-copy { justify-self: start; }
+}
+
+/* The page for the 9 Nov Loom: Dominik's line over the calendar under the Loom, and "Nästa steg" above the one at the bottom. */
+.vp-near { color: var(--muted); font-size: 17px; line-height: 1.45; text-align: center; max-width: 560px; margin: 0 auto 18px; padding: 0 8px; }
+.vp-next p { margin: 0 0 12px; color: var(--text); font-size: 18px; line-height: 1.5; }
+.vp-next p:last-child { margin-bottom: 0; color: var(--muted); }
+.vp-next b { color: var(--blue); font-weight: 700; }
+.vp-next .vp-label { font-size: 11px; margin-bottom: 14px; color: var(--blue); }

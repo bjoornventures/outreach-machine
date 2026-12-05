@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.outreach.nightawake</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/caffeinate</string>
+    <string>-ims</string>
+    <string>-t</string>
+    <string>47100</string>
+  </array>
+  <!-- Keeps the Mac awake 19:55 to 09:00 for the overnight clips, sourcing and contact lookup. It sleeps after 1 minute otherwise. Approved by Adam 4 Nov 2026. The lid has to stay open. -->
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>19</integer><key>Minute</key><integer>55</integer></dict>
+</dict>
+</plist>

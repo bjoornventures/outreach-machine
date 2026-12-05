@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.outreach.contactfinder</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/PATH/TO/node/bin/npx</string>
+    <string>--yes</string>
+    <string>tsx</string>
+    <string>scripts/dream100/find_contacts.mts</string>
+    <string>--n</string>
+    <string>80</string>
+  </array>
+  <key>WorkingDirectory</key><string>/Users/you/outreach-machine</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key><string>/Users/you</string>
+    <key>PATH</key><string>/PATH/TO/node/bin:/Users/you/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <!-- Every night at 23:30 Bali: finds missing LinkedIn / Instagram / email / Facebook for live Dream 100 cards via Apify (Google results + cookie-less LinkedIn search) and their own pages. Never opens his Chrome, Orca or any logged-in browser. Adam, 19 Nov 2026. -->
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>23</integer><key>Minute</key><integer>30</integer></dict>
+  <key>StandardOutPath</key><string>/Users/you/Library/Logs/outreach/contactfinder.launchd.log</string>
+  <key>StandardErrorPath</key><string>/Users/you/Library/Logs/outreach/contactfinder.launchd.err</string>
+</dict>
+</plist>

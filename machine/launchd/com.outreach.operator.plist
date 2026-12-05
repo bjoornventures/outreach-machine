@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.outreach.operator</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>-lc</string>
+    <string>cd /Users/you/outreach-machine &amp;&amp; exec /PATH/TO/node/bin/npx tsx scripts/sender/operator.mts</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>/PATH/TO/node/bin:/Users/you/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    <key>ORCA_CLI_COMMAND</key><string>/Applications/Orca.app/Contents/Resources/bin/orca</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>120</integer>
+  <key>StandardOutPath</key><string>/Users/you/Library/Logs/outreach/operator.launchd.log</string>
+  <key>StandardErrorPath</key><string>/Users/you/Library/Logs/outreach/operator.launchd.log</string>
+</dict>
+</plist>

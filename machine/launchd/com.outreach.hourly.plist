@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.outreach.hourly</string>
+  <key>ProgramArguments</key>
+  <array><string>/Users/you/Library/Application Support/outreach-cron/hourly-cron.sh</string></array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key><string>/Users/you</string>
+    <key>PATH</key><string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <!-- Every hour on the hour. StartCalendarInterval with only Minute set means "every hour at :05",
+       which survives sleep better than StartInterval: a laptop that was shut lands the next slot
+       rather than drifting by however long it was closed. :05 rather than :00 so it does not race
+       the Fathom sync, which runs at :00 and is what this tick then reads. -->
+  <key>StartCalendarInterval</key>
+  <dict><key>Minute</key><integer>5</integer></dict>
+  <key>StandardOutPath</key><string>/Users/you/Library/Logs/outreach/hourly.launchd.log</string>
+  <key>StandardErrorPath</key><string>/Users/you/Library/Logs/outreach/hourly.launchd.err</string>
+</dict>
+</plist>
